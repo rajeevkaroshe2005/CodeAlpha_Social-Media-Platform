@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile / Flavour</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- FOUC Prevention -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('vibe-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-[#f0f2f5] dark:bg-gradient-to-b dark:from-[#0a0a0f] dark:to-[#12121a] min-h-screen text-[var(--text-primary)] transition-colors duration-300 pb-16 md:pb-0">
+
+  <!-- App Shell Container -->
+  <div class="max-w-6xl mx-auto px-0 sm:px-4 flex gap-6 relative">
+    
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="hidden md:flex flex-col justify-between w-20 lg:w-64 h-screen sticky top-0 py-6 border-r border-[var(--border-color)] pr-4 flex-shrink-0">
+      <div class="space-y-8">
+        <!-- Logo -->
+        <a href="/home.html" class="flex items-center gap-3 px-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 via-purple-600 to-indigo-600 flex items-center justify-center shadow-md shadow-purple-500/20 flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" class="w-5 h-5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-violet-400 dark:via-purple-400 dark:to-indigo-300 hidden lg:block">Flavour</h1>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-2">
+          <!-- Home -->
+          <a href="/home.html" class="nav-item flex items-center gap-4 px-3 py-3 rounded-xl transition-all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="font-medium text-sm hidden lg:block">Home</span>
+          </a>
+          <!-- Search -->
+          <a href="/explore.html" class="nav-item flex items-center gap-4 px-3 py-3 rounded-xl transition-all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="font-medium text-sm hidden lg:block">Explore</span>
+          </a>
+          <!-- Notifications -->
+          <a href="/notifications.html" class="nav-item flex items-center gap-4 px-3 py-3 rounded-xl transition-all relative">
+            <div class="relative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              <span class="notification-badge absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-[var(--bg-primary)]" style="display: none;"></span>
+            </div>
+            <span class="font-medium text-sm hidden lg:block">Notifications</span>
+          </a>
+          <!-- Create Post button (opens home.html if not on home feed, or we trigger locally if scripts imported) -->
+          <a href="/home.html?action=create" class="w-full nav-item flex items-center gap-4 px-3 py-3 rounded-xl transition-all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span class="font-medium text-sm hidden lg:block text-left">Create Post</span>
+          </a>
+          <!-- Profile -->
+          <a href="/profile.html" id="sidebar-profile-link" class="nav-item active flex items-center gap-4 px-3 py-3 rounded-xl transition-all">
+            <img src="/images/default-avatar.svg" id="sidebar-avatar" class="w-6 h-6 rounded-full object-cover border border-purple-500/20" alt="Avatar" />
+            <span class="font-medium text-sm hidden lg:block">Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="space-y-4">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all text-[var(--text-secondary)] w-full">
+          <span class="relative w-6 h-6 flex items-center justify-center">
+            <svg id="moon-icon" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="sun-icon" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
+          </span>
+          <span class="font-medium text-sm hidden lg:block">Toggle Theme</span>
+        </button>
+
+        <!-- Logout -->
+        <button onclick="VibeAuth.logout()" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-rose-500/10 hover:text-rose-500 text-[var(--text-secondary)] transition-all w-full text-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="font-medium text-sm hidden lg:block">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT COLUMN ==================== -->
+    <main class="flex-1 w-full max-w-xl mx-auto py-6 px-4 md:px-0">
+      
+      <!-- Mobile Header -->
+      <header class="flex md:hidden items-center justify-between pb-4 border-b border-[var(--border-color)] mb-4">
+        <button onclick="history.back()" class="p-2 -ml-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-[var(--text-secondary)]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Profile</h2>
+        <div class="w-9 h-9"></div> <!-- spacer -->
+      </header>
+
+      <!-- Profile Header Dynamic Target -->
+      <div id="profile-header-container">
+        <!-- Loaded dynamically -->
+      </div>
+
+      <!-- User Posts Section -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 border-b border-[var(--border-color)] pb-3 mb-4 px-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4 text-purple-500"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <h3 class="font-bold text-sm tracking-wider uppercase text-[var(--text-secondary)]">Posts</h3>
+        </div>
+
+        <!-- Grid layout for post thumbnails -->
+        <div id="profile-posts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+          <!-- Loaded dynamically -->
+        </div>
+
+        <!-- Scroll Sentinel -->
+        <div id="profile-posts-sentinel" class="flex justify-center items-center py-6">
+          <!-- Spinner shown when loading more posts -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/80 dark:bg-gray-950/80 backdrop-blur-lg border-t border-[var(--border-color)] flex items-center justify-around px-2 z-40">
+    <a href="/home.html" class="p-2 text-[var(--text-secondary)] hover:text-purple-500 transition-colors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-6 h-6"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="/explore.html" class="p-2 text-[var(--text-secondary)] hover:text-purple-500 transition-colors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-6 h-6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </a>
+    <a href="/home.html?action=create" class="p-2.5 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 text-white shadow-md shadow-purple-500/30 transform active:scale-95 transition-all">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </a>
+    <a href="/notifications.html" class="p-2 text-[var(--text-secondary)] hover:text-purple-500 transition-colors relative">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-6 h-6"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span class="notification-badge absolute top-1 right-1 bg-rose-500 text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center border border-[var(--bg-primary)]" style="display: none;"></span>
+    </a>
+    <a href="/profile.html" id="mobile-profile-link" class="p-2 text-purple-600 dark:text-purple-400">
+      <img src="/images/default-avatar.svg" id="mobile-avatar" class="w-6 h-6 rounded-full object-cover border border-purple-500/20" alt="Avatar" />
+    </a>
+  </nav>
+
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Vibe Modules -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/darkmode.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      VibeDarkMode.init();
+      
+      VibeAPI.init().then(function (user) {
+        if (!user) {
+          VibeUtils.navigate('/index.html');
+          return;
+        }
+
+        // Setup page UI with user details
+        document.getElementById('sidebar-profile-link').href = '/profile.html?username=' + user.username;
+        document.getElementById('sidebar-avatar').src = VibeUtils.avatarUrl(user.avatar);
+        
+        var mLink = document.getElementById('mobile-profile-link');
+        if (mLink) mLink.href = '/profile.html?username=' + user.username;
+        var mAvatar = document.getElementById('mobile-avatar');
+        if (mAvatar) mAvatar.src = VibeUtils.avatarUrl(user.avatar);
+
+        // Initialize modules
+        VibeSocket.init(VibeAPI.getToken());
+        VibeProfile.init(user);
+        VibeNotifications.updateBadge();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flavour — Taste the Conversation.</title>
+  <meta name="description" content="Join Flavour, a modern social platform where every post adds a new flavour to the conversation.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- FOUC Prevention -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('vibe-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-gradient-to-br from-violet-100 via-purple-50 to-indigo-100 dark:from-gray-950 dark:via-purple-950/20 dark:to-indigo-950/20 min-h-screen text-[var(--text-primary)] transition-colors duration-300 flex items-center justify-center p-4 relative overflow-x-hidden">
+
+  <!-- Background decorative blobs -->
+  <div class="absolute w-[300px] h-[300px] sm:w-[500px] h-[500px] rounded-full bg-purple-400/20 dark:bg-purple-600/10 blur-3xl -top-20 -left-20 animate-float pointer-events-none"></div>
+  <div class="absolute w-[250px] h-[250px] sm:w-[400px] h-[400px] rounded-full bg-indigo-400/20 dark:bg-indigo-600/10 blur-3xl -bottom-20 -right-20 animate-float pointer-events-none" style="animation-delay: -3s;"></div>
+
+  <!-- Landing Card Container -->
+  <main class="w-full max-w-5xl grid md:grid-cols-12 gap-8 items-center justify-center relative z-10 py-8">
+    
+    <!-- Left Column: Branding -->
+    <div class="md:col-span-6 flex flex-col justify-center items-center md:items-start text-center md:text-left space-y-6 animate-fadeIn">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600 via-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/30">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-violet-400 dark:via-purple-400 dark:to-indigo-300">Flavour</h1>
+      </div>
+      
+      <div class="space-y-3">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] leading-tight tracking-tight">Taste the Conversation.</h2>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-md leading-relaxed">
+          Step into a flavorful ecosystem where creators, thinkers, and friends mix. Share your perspectives and add your unique flavour to every conversation.
+        </p>
+      </div>
+
+      <!-- App Features -->
+      <div class="hidden sm:grid grid-cols-2 gap-4 max-w-md w-full pt-4">
+        <div class="flex items-center gap-2.5 p-3 rounded-xl glass-card text-xs">
+          <span class="text-purple-500">📝</span> Share Posts & Stories
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl glass-card text-xs">
+          <span class="text-purple-500">💬</span> Like, Comment & Connect
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl glass-card text-xs">
+          <span class="text-purple-500">👥</span> Follow & Discover People
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl glass-card text-xs">
+          <span class="text-purple-500">🔔</span> Instant Notifications
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Authentication Card -->
+    <div class="md:col-span-6 w-full max-w-md mx-auto animate-slideUp">
+      <div class="glass-card p-6 sm:p-8 relative">
+        <!-- Floating Theme Toggle inside the card -->
+        <button id="theme-toggle" class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-[var(--text-secondary)]" aria-label="Toggle Theme">
+          <svg id="moon-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="sun-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <!-- Form Header (Shared) -->
+        <div class="mb-6">
+          <h3 id="form-title" class="text-xl font-bold text-[var(--text-primary)]">Welcome Back</h3>
+          <p id="form-subtitle" class="text-xs text-[var(--text-muted)] mt-1">Please enter your credentials to login</p>
+        </div>
+
+        <!-- Login Form Panel -->
+        <div id="login-panel">
+          <!-- Error Alert Container -->
+          <div id="login-error" class="form-error text-xs text-rose-500 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-xl mb-4 hidden"></div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label for="login-email" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Email Address</label>
+              <input type="email" id="login-email" required class="w-full glass-input text-sm" placeholder="you@example.com">
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="login-password" class="block text-xs font-semibold text-[var(--text-secondary)]">Password</label>
+              </div>
+              <input type="password" id="login-password" required class="w-full glass-input text-sm" placeholder="••••••••">
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
+                <input type="checkbox" id="login-remember" class="rounded border-gray-300 text-purple-600 focus:ring-purple-500 bg-white/20">
+                Remember login
+              </label>
+            </div>
+
+            <button type="submit" id="login-btn" class="w-full glass-btn glass-btn-primary flex items-center justify-center py-2.5 font-semibold text-sm mt-2 shadow-lg shadow-purple-500/25">
+              <span class="btn-text">Sign In</span>
+              <div class="spinner spinner-sm btn-spinner" style="display:none;border-top-color:#fff"></div>
+            </button>
+          </form>
+
+          <p class="text-xs text-[var(--text-secondary)] text-center mt-6">
+            Don't have an account? 
+            <button id="switch-to-register" class="text-purple-500 font-bold hover:underline ml-1">Create Account</button>
+          </p>
+        </div>
+
+        <!-- Register Form Panel (Hidden by default) -->
+        <div id="register-panel" class="hidden">
+          <!-- Error Alert Container -->
+          <div id="register-error" class="form-error text-xs text-rose-500 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-xl mb-4 hidden"></div>
+
+          <form id="register-form" class="space-y-3.5">
+            <div>
+              <label for="reg-displayname" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Full Name</label>
+              <input type="text" id="reg-displayname" required class="w-full glass-input text-xs py-2" placeholder="Alex Morgan">
+            </div>
+
+            <div>
+              <label for="reg-username" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Username</label>
+              <input type="text" id="reg-username" required class="w-full glass-input text-xs py-2" placeholder="alexmorgan">
+            </div>
+
+            <div>
+              <label for="reg-email" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Email Address</label>
+              <input type="email" id="reg-email" required class="w-full glass-input text-xs py-2" placeholder="alex@morgan.com">
+            </div>
+
+            <div>
+              <label for="reg-password" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Password</label>
+              <input type="password" id="reg-password" required minlength="6" class="w-full glass-input text-xs py-2" placeholder="••••••••">
+              <!-- Password Strength Bar -->
+              <div class="mt-1.5 flex items-center justify-between gap-2">
+                <div class="flex-1 h-1 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+                  <div id="password-strength-fill" class="h-full w-0 transition-all duration-300"></div>
+                </div>
+                <span id="password-strength-label" class="text-[9px] font-bold min-w-[36px] text-right"></span>
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-confirm" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Confirm Password</label>
+              <input type="password" id="reg-confirm" required minlength="6" class="w-full glass-input text-xs py-2" placeholder="••••••••">
+            </div>
+
+            <button type="submit" id="register-btn" class="w-full glass-btn glass-btn-primary flex items-center justify-center py-2.5 font-semibold text-sm mt-3 shadow-lg shadow-purple-500/25">
+              <span class="btn-text">Sign Up</span>
+              <div class="spinner spinner-sm btn-spinner" style="display:none;border-top-color:#fff"></div>
+            </button>
+          </form>
+
+          <p class="text-xs text-[var(--text-secondary)] text-center mt-6">
+            Already have an account? 
+            <button id="switch-to-login" class="text-purple-500 font-bold hover:underline ml-1">Sign In</button>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Core JavaScript Libraries and Custom Modules -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/darkmode.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Initialize components
+    document.addEventListener('DOMContentLoaded', function () {
+      VibeDarkMode.init();
+      VibeAPI.init();
+      VibeAuth.init();
+    });
+  </script>
+</body>
+</html>
